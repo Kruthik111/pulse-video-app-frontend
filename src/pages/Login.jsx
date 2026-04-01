@@ -61,7 +61,7 @@ const Login = () => {
                                         value={email}
                                         onChange={(e) => onChange(e, setEmail)}
                                         required
-                                        className="w-full bg-neutral-950 border border-white/5 rounded-2xl pl-14 pr-6 py-5.5 text-sm font-bold text-white placeholder-gray-700 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500/40 transition-all shadow-inner"
+                                        className="w-full bg-neutral-950 border border-white/5 rounded-2xl pl-14 pr-6 py-6 text-sm font-bold text-white placeholder-gray-700 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500/40 transition-all shadow-inner"
                                         placeholder="admin@pulse.io"
                                     />
                                 </div>
@@ -81,7 +81,7 @@ const Login = () => {
                                         value={password}
                                         onChange={(e) => onChange(e, setPassword)}
                                         required
-                                        className="w-full bg-neutral-950 border border-white/5 rounded-2xl pl-14 pr-6 py-5.5 text-sm font-bold text-white placeholder-gray-700 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500/40 transition-all shadow-inner"
+                                        className="w-full bg-neutral-950 border border-white/5 rounded-2xl pl-14 pr-6 py-6 text-sm font-bold text-white placeholder-gray-700 focus:outline-none focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500/40 transition-all shadow-inner"
                                         placeholder="••••••••"
                                     />
                                 </div>
@@ -129,13 +129,17 @@ const Login = () => {
                         <p className="text-[9px] font-black text-gray-700 uppercase tracking-[0.3em] mb-4 text-center">Security Sandbox Gateways</p>
                         <div className="space-y-2">
                              {[
-                                { role: 'Viewer', email: 'viewer@pulse.com' },
-                                { role: 'Editor', email: 'editor@pulse.com' },
-                                { role: 'Admin', email: 'admin@pulse.com' }
+                                { role: 'Viewer', email: 'viewer@pulse.com', pass: '123456' },
+                                { role: 'Editor', email: 'editor@pulse.com', pass: '123456' },
+                                { role: 'Admin', email: 'admin@pulse.com', pass: '123456' }
                              ].map((cred, idx) => (
-                                <div key={idx} className="flex justify-between items-center bg-white/5 p-2.5 rounded-xl border border-white/5 group/cred hover:bg-white/10 transition-colors">
+                                <div key={idx} className="flex justify-between items-center bg-white/5 p-2.5 rounded-xl border border-white/5 group/cred hover:bg-white/10 transition-colors gap-2">
                                     <span className="text-[10px] font-black text-gray-500 uppercase tracking-tighter shrink-0">{cred.role}</span>
-                                    <code className="text-[10px] font-bold text-blue-500 truncate ml-4 opacity-70 group-hover/cred:opacity-100">{cred.email}</code>
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <code className="text-[10px] font-bold text-blue-500 truncate opacity-70 group-hover/cred:opacity-100">{cred.email}</code>
+                                        <span className="text-[10px] text-gray-700 font-bold">:</span>
+                                        <code className="text-[10px] font-bold text-blue-400 opacity-60 group-hover/cred:opacity-100">{cred.pass}</code>
+                                    </div>
                                 </div>
                              ))}
                         </div>
